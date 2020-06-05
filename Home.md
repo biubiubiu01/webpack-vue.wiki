@@ -2,9 +2,9 @@
 
 ## 总览
 
-前言： 第一次学习webpack,为了深入了解webpack运行机制和原理,就自己搭建了一个，感觉个人搭建的看看就好,还需要多看看大佬是如何搭建脚手架的
+> 前言： 第一次学习webpack,为了深入了解webpack运行机制和原理,就自己搭建了一个，感觉个人搭建的看看就好,还需要多看看大佬是如何搭建脚手架的
 
-webpack-vue是为了熟悉学习webpack运行机制和原理搭建的项目，从0开始一步步搭建,并记录搭建中使用的插件和实际的运用
+> webpack-vue是为了熟悉学习webpack运行机制和原理搭建的项目，从0开始一步步搭建,并记录搭建中使用的插件和实际的运用
 
 使用webpack 4.43.0
 
@@ -60,13 +60,21 @@ webpack-vue是为了熟悉学习webpack运行机制和原理搭建的项目，�
 
 1. 新建一个文件 取名为webpack-vue
 2. `cd webpack-vue  npm init -y  npm i -D webpack webpack-cli`
-3. 新建一个 `src/main.js` ,里面随便写点 `console.log('hello,webpack')`
+3. 新建 `src/main.js` ,里面随便写点 `console.log('hello,webpack')`
 4. 修改 `package.json - >scripts` ,添加 `"build":"webpack src/main.js"`
 5. 然后 `npm run build` 如果多了一个**dist**文件,那么初次打包就成功了
 
 ### 2.配置
 
-1.新建一个 `build` 文件夹,新建一个 `webpack.config.js`
+1. 新建一个 `build` 文件夹,新建一个 `webpack.config.js`
+
+2. 写入以下内容
+
+` const path=require('path');`
+
+ `module.exports = {`
+    `mode:'development'`
+ `}`
 
 
 
