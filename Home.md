@@ -54,6 +54,25 @@ webpack-vue是为了熟悉学习webpack运行机制和原理搭建的项目，�
 
 -- 打包大小分析
 
+## 实现步骤
+
+### 1.初体验
+
+1. 新建一个文件 取名为webpack-vue
+2. `cd webpack-vue  npm init -y  npm i -D webpack webpack-cli`
+3. 新建一个 `src/main.js` ,里面随便写点 `console.log('hello,webpack')`
+4. 修改 `package.json - >scripts` ,添加 `"build":"webpack src/main.js"`
+5. 然后 `npm run build` 如果多了一个**dist**文件,那么初次打包就成功了
+
+### 2.配置
+
+1.新建一个 `build` 文件夹,新建一个 `webpack.config.js`
+
+
+
+
+
+
 ## 项目功能
 
 -- 登录/注销
