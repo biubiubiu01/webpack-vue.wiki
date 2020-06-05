@@ -23,6 +23,7 @@ webpack-vue是为了熟悉学习webpack运行机制和原理搭建的项目，�
   vue-loader vue-template-compiler vue-style-loader vue vue-router axios vuex
 
 * webpack: 
+
   file-loader url-loader webpack-dev-server webpack-merge copy-webpack-plugin happypack HardSourceWebpackPlugin 
   webpack-bundle-analyzer
 
