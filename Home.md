@@ -47,6 +47,8 @@
 
 -- 兼容vue
 
+-- 拷贝静态文件
+
 -- 热更新
 
 -- 区分当前环境
@@ -182,7 +184,183 @@ module:{
 
 ` npm i -D postcss-loader autoprefixer  `
 
+```
+  webpakc.config.js
 
+  module: {
+      rules: [
+        {
+          test: /\.scss$/,
+          use: ['style-loader', 'css-loader', 'postcss-loader', 'sass-loader'] // 从右向左解析原则   sass-loader必须写后面
+      }]
+  }
+
+ 在根目录新建  .browserslistrc
+
+ 这个里面配置兼容的浏览器
+
+ 这里贴下我的默认配置，可以根据实际情况自己去配置
+
+ > 1%
+last 2 versions
+not ie <= 8
+
+再新建一个postcss.config.js
+
+module.exports = {
+  plugins: [require('autoprefixer')]  // 引用该插件即可了
+}
+
+这样打包后就自动帮你添加浏览器前缀了
+
+```
+
+8.之前的style-loader只是把css打包到index.html里面的style-loader里面,如果css特别多这种办法肯定不行，所以我们需要单独抽离提取css
+
+先安装:
+
+`npm i -D mini-css-extract-plugin`
+
+```
+  webpack.config.js
+
+const MiniCssExtractPlugin = require("mini-css-extract-plugin")   //提取css
+
+module: {
+    rules: [{
+          test: /\.scss$/,
+          use: [MiniCssExtractPlugin.loader, 'css-loader', 'postcss-loader', 'sass-loader'] // 从右向左解析原则
+    }]
+}
+
+plugins: [
+    new MiniCssExtractPlugin({
+        filename: "css/[name].[hash:8].css",
+        chunkFilename: "[id].css",
+    })
+]
+
+这样打包后就将css打包到css文件下里面了
+
+```
+
+9.我们为了减少图片字体等打包的大小，我们可以使用url-loader将少于指定大小的文件转换为base64,使用file-loader将大于指定大小的文件
+  移动到指定的位置
+
+  先安装:
+  
+`    npm i -D file-loader url-loader`
+
+```
+  webpack.config.js
+
+ module:{
+    rules:[
+      {
+        test:/\.(jpe?g|png|gif|svg)(\?.*)?$/            //图片
+        use:[{
+          loader:'url-loader',
+          options:{
+            limit:10240,
+            fallback:{
+              loader:'file-loader',
+              options:{
+                name:'img/[name].[hash:8].[ext]',
+                publicPath: '../'       //为了防止图片路径错误
+              }
+            }
+          }
+        }]
+      },{
+        test: /\.(mp4|webm|ogg|mp3|wav|flac|aac)(\?.*)?$/,
+        use: [{
+          loader: 'url-loader',
+          options: {
+            limit: 10240,
+            fallback: {
+              loader: 'file-loader',
+              options: {
+                name: 'media/[name].[hash:8].[ext]',
+                publicPath: '../'
+              }
+            }
+          }
+        }]
+      },{
+        test:/\.(woff2?|eot|ttf|otf)(\?.*)$/,
+        loader:'url-loader',
+        options:{
+          limit:10240,
+          fallback:{
+           loader:'file-loader,
+           options:{
+             name:'fonts/[name].[hash:8].[ext]',
+             publicPath: '../'
+           }
+        }
+        }
+      }
+    ]
+  }
+
+webpack只会转换和移动项目中使用了的图片
+
+打包后发现图片字体等也打包进去了
+
+```
+
+10.为了兼容浏览器，我们需要将ES6,7,8,9转换为Es5
+
+先安装：
+
+ npm install -D  babel-loader @babel/preset-env @babel/core
+
+```
+ webpack.config.js
+
+module: {
+    rules: [{
+        test: /\.js$/,
+        use: ['babel-loader']
+    }]
+}
+
+根目录新建  .babelrc
+
+{
+  "presets": [
+    "@babel/preset-env"
+  ]
+}
+
+
+一些新的api如Promise,set,Maps等还不支持转换，所以我们需要另一个插件：
+
+`npm i -s @babel/polyfill`
+
+修改.babelrc
+
+{
+  "presets": [
+    [
+      "@babel/preset-env",
+      {
+        "modules": false,
+        "useBuiltIns": "usage",
+        "targets": {
+          "browsers": [
+            "last 2 versions",
+            "ie >= 10"
+          ]
+        }
+      }
+    ]
+  ]
+}
+
+
+
+```
 
 ## 项目功能
 
