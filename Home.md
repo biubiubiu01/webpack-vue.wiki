@@ -955,6 +955,8 @@ if (process.env.npm_config_report) {
   )
 }
 
+然后 npm run build --report就会弹出一个页面，里面就是打包大小分析
+
 ```
 
 
