@@ -275,7 +275,7 @@ plugins: [
 
   先安装:
   
-`    npm i -D file-loader url-loader`
+`npm i -D file-loader url-loader`
 
 ```
   webpack.config.js
@@ -420,11 +420,11 @@ mian.js里面，所以我们需要另一个插件 core-js@2  来按需加载
 ```
   先安装：
 
-   npm i -D vue-loader vue-template-compiler vue-style-loader
+  npm i -D vue-loader vue-template-compiler vue-style-loader
 
-   npm i -S vue 
+  npm i -S vue 
 
-   webpack.config.js
+  webpack.config.js
 
 const vueLoaderPlugin=require('vue-loader/lib/plugin') 
 function resolve(dir) {
@@ -804,7 +804,7 @@ webpack处理文本，图片,css的时候，由于js单线程的特性，只能�
 `npm i -D happypack`
 
 ```
-  webpack.prod.js
+webpack.prod.js
 
 const HappyPack = require('happypack')     //单进程转多进程
 const os = require('os')
@@ -838,7 +838,7 @@ plugins:[
 第一次打包速度正常，第二次打包速度能提升 50%+
 
 ```
-  npm i -D hard-source-webpack-plugin
+npm i -D hard-source-webpack-plugin
 
 webpack.prod.js
 
@@ -858,7 +858,7 @@ plugins: [
 g-zip压缩可以将已经压缩过的js，css再次压缩一遍，减少了打包大小，需要nginx配置
 
 ```
-  npm i -D compression-webpack-plugin
+npm i -D compression-webpack-plugin
 
 webpack.prod.js
 
@@ -880,9 +880,9 @@ plugins:[
 7.自动获取本地Ip，通过本地ip地址启动项目
 
 ```
-
 webpack.dev.js
 
+const os = require('os')
 devServer:{
   host:()=>{
       var netWork = os.networkInterfaces()
@@ -897,6 +897,62 @@ devServer:{
      }
         return ip || 'localhost'
    }
+}
+
+```
+
+8.抽离一些公共配置
+
+根目录新建vue.config.js  里面配置一些公共的配置如：
+
+```
+const os = require('os')
+
+module.exports = {
+  dev: {
+    host: getNetworkIp(),   //端口号
+    port: 8999,
+    autoOpen: true,  //自动打开
+  },
+  build: {
+    productionGzipExtensions: ["js", "css"],  //需要开启g-zip的文件后缀
+    productionGzip: false     //是否开启g-zip压缩
+  }
+}
+
+//获取本地ip地址
+function getNetworkIp() {
+  var netWork = os.networkInterfaces()
+  var ip = ''
+  for (var dev in netWork) {
+    netWork[dev].forEach(function (details) {
+      if (ip === '' && details.family === 'IPv4' && !details.internal) {
+        ip = details.address
+        return;
+      }
+    })
+  }
+  return ip || 'localhost'
+}
+
+然后webpack.dev.js  webpack.prod.js引入这个文件，获取其中的配置就好了
+
+```
+
+9.打包大小分析
+
+先安装:
+
+`npm i -D webpack-bundle-analyzer`
+
+```
+webpack.prod.js
+
+if (process.env.npm_config_report) {
+  const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin
+  prodConfig.plugins.push(
+    new BundleAnalyzerPlugin()
+  )
 }
 
 ```
